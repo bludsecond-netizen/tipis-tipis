@@ -1,0 +1,51 @@
+import { ReactNode, useEffect, useRef, useState } from 'react'
+import { usePrefersReducedMotion } from '../lib/useReveal'
+
+type FlipCardProps = {
+  front: ReactNode
+  back: ReactNode
+  className?: string
+  trigger?: 'hover' | 'click'
+}
+
+export default function FlipCard({
+  front,
+  back,
+  className = '',
+  trigger = 'hover',
+}: FlipCardProps) {
+  const reduced = usePrefersReducedMotion()
+  const ref = useRef<HTMLDivElement>(null)
+  const [flipped, setFlipped] = useState(false)
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => { setMounted(true) }, [])
+
+  if (reduced || !mounted) {
+    return <div className={`flip-card ${className}`}>{flipped ? back : front}</div>
+  }
+
+  const toggle = () => setFlipped(f => !f)
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle() }
+  }
+
+  return (
+    <div
+      ref={ref}
+      className={`flip-card ${flipped ? 'is-flipped' : ''} ${className}`}
+      onMouseEnter={trigger === 'hover' ? () => setFlipped(true) : undefined}
+      onMouseLeave={trigger === 'hover' ? () => setFlipped(false) : undefined}
+      onClick={trigger === 'click' ? toggle : undefined}
+      onKeyDown={onKeyDown}
+      tabIndex={trigger === 'click' ? 0 : undefined}
+      role={trigger === 'click' ? 'button' : undefined}
+      aria-label={trigger === 'click' ? 'Flip card' : undefined}
+    >
+      <div className="flip-card__inner">
+        <div className="flip-card__face flip-card__face--front">{front}</div>
+        <div className="flip-card__face flip-card__face--back">{back}</div>
+      </div>
+    </div>
+  )
+}
