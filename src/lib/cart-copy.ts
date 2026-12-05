@@ -1,0 +1,92 @@
+import type { Localized } from './brand'
+
+/** Copy for the cart and WhatsApp checkout. Kept apart from brand.ts on purpose. */
+export const cartCopy = {
+  navCart: { en: 'Cart', id: 'Keranjang' },
+  cartCount: { en: 'items in cart', id: 'barang di keranjang' },
+  eyebrow: { en: 'Your selection', id: 'Pilihan Anda' },
+  title: { en: 'The cart', id: 'Keranjang' },
+  lead: {
+    en: 'Review your selection, then send the order to the house on WhatsApp. Payment and shipping are confirmed there, by a person.',
+    id: 'Periksa pilihan Anda, lalu kirim pesanan ke kami lewat WhatsApp. Pembayaran dan pengiriman dikonfirmasi di sana, langsung oleh tim kami.',
+  },
+  savedNote: { en: 'Saved in this browser', id: 'Tersimpan di peramban ini' },
+  emptyTitle: { en: 'Your cart is empty', id: 'Keranjang Anda kosong' },
+  emptyBody: {
+    en: 'Choose a fragrance from the collection and it will wait for you here.',
+    id: 'Pilih parfum dari koleksi, dan ia akan menunggu Anda di sini.',
+  },
+  emptyCta: { en: 'View the collection', id: 'Lihat koleksi' },
+  sampleTitle: { en: 'Try it with sample items', id: 'Coba dengan barang contoh' },
+  sampleNote: {
+    en: 'Sample data — placeholder names and prices until the catalog is live.',
+    id: 'Data contoh — nama dan harga sementara sampai katalog tayang.',
+  },
+  add: { en: 'Add to cart', id: 'Tambah ke keranjang' },
+  added: { en: 'Added', id: 'Ditambahkan' },
+  viewCart: { en: 'View cart', id: 'Lihat keranjang' },
+  colItem: { en: 'Item', id: 'Barang' },
+  colQty: { en: 'Quantity', id: 'Jumlah' },
+  colTotal: { en: 'Total', id: 'Total' },
+  decrease: { en: 'Decrease quantity', id: 'Kurangi jumlah' },
+  increase: { en: 'Increase quantity', id: 'Tambah jumlah' },
+  remove: { en: 'Remove', id: 'Hapus' },
+  each: { en: 'each', id: 'per botol' },
+  maxQty: { en: 'Maximum 10 per item', id: 'Maksimal 10 per barang' },
+  clear: { en: 'Empty the cart', id: 'Kosongkan keranjang' },
+  clearConfirm: { en: 'Tap again to empty', id: 'Ketuk lagi untuk mengosongkan' },
+  summary: { en: 'Order summary', id: 'Ringkasan pesanan' },
+  subtotal: { en: 'Subtotal', id: 'Subtotal' },
+  shipping: { en: 'Shipping', id: 'Ongkos kirim' },
+  shippingValue: { en: 'Confirmed on WhatsApp', id: 'Dikonfirmasi lewat WhatsApp' },
+  totalLabel: { en: 'Estimated total', id: 'Perkiraan total' },
+  detailsTitle: { en: 'Delivery details', id: 'Data pengiriman' },
+  fieldName: { en: 'Full name', id: 'Nama lengkap' },
+  fieldPhone: { en: 'WhatsApp number', id: 'Nomor WhatsApp' },
+  fieldCity: { en: 'City', id: 'Kota' },
+  fieldAddress: { en: 'Full address', id: 'Alamat lengkap' },
+  fieldNote: { en: 'Note (optional)', id: 'Catatan (opsional)' },
+  notePlaceholder: {
+    en: 'Gift wrapping, a card message, delivery time…',
+    id: 'Bungkus kado, pesan kartu, waktu pengiriman…',
+  },
+  errName: { en: 'Please enter your name.', id: 'Mohon isi nama Anda.' },
+  errPhone: {
+    en: 'Enter a valid WhatsApp number, e.g. 0812 3456 7890.',
+    id: 'Isi nomor WhatsApp yang valid, mis. 0812 3456 7890.',
+  },
+  errCity: { en: 'Please enter your city.', id: 'Mohon isi kota Anda.' },
+  errAddress: { en: 'Please enter the delivery address.', id: 'Mohon isi alamat pengiriman.' },
+  checkout: { en: 'Order via WhatsApp', id: 'Pesan lewat WhatsApp' },
+  checkoutHint: {
+    en: 'WhatsApp opens with your order written out. Nothing is sent until you press send there.',
+    id: 'WhatsApp akan terbuka dengan pesanan Anda sudah tertulis. Tidak ada yang terkirim sebelum Anda menekan kirim di sana.',
+  },
+  sentTitle: { en: 'Your order is ready in WhatsApp', id: 'Pesanan Anda siap di WhatsApp' },
+  sentBody: {
+    en: 'Press send in WhatsApp to place it. We reply there to confirm stock, shipping and payment. Reference:',
+    id: 'Tekan kirim di WhatsApp untuk memesan. Kami membalas di sana untuk konfirmasi stok, ongkir, dan pembayaran. Referensi:',
+  },
+  sentReopen: { en: 'Open WhatsApp again', id: 'Buka WhatsApp lagi' },
+  sentClear: { en: 'I have sent it — empty the cart', id: 'Sudah terkirim — kosongkan keranjang' },
+  notConfigured: {
+    en: 'Checkout is not switched on yet: the shop’s WhatsApp number has not been set.',
+    id: 'Checkout belum aktif: nomor WhatsApp toko belum diatur.',
+  },
+} satisfies Record<string, Localized>
+
+/** Order message labels: always Indonesian so the shop reads one format. */
+export const orderLabels = {
+  greeting: 'Halo EREMOIR, saya ingin memesan:',
+  orderRef: 'No. pesanan',
+  items: 'Pesanan',
+  subtotal: 'Subtotal',
+  shippingNote: '(belum termasuk ongkos kirim)',
+  customer: 'Data pengiriman',
+  name: 'Nama',
+  phone: 'WhatsApp',
+  city: 'Kota',
+  address: 'Alamat',
+  note: 'Catatan',
+  closing: 'Mohon konfirmasi ketersediaan, ongkos kirim, dan cara pembayaran. Terima kasih.',
+}
