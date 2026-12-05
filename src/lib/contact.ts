@@ -26,8 +26,11 @@ export type ContactConfig = {
 
 const env = (value: string | undefined) => (value && value.trim() ? value.trim() : null)
 
+/** Shop WhatsApp confirmed by the owner (Dec 2026). VITE_WHATSAPP_NUMBER overrides it. */
+const SHOP_WHATSAPP = '6281325361130'
+
 export const contact: ContactConfig = {
-  whatsapp: env(import.meta.env.VITE_WHATSAPP_NUMBER),
+  whatsapp: env(import.meta.env.VITE_WHATSAPP_NUMBER) ?? SHOP_WHATSAPP,
   email: env(import.meta.env.VITE_CONTACT_EMAIL),
   hours: null,
 }
