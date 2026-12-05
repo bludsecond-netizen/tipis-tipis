@@ -5,6 +5,7 @@ import EntryVeil from './components/EntryVeil'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import { brand, stories } from './lib/brand'
+import { cartCopy } from './lib/cart-copy'
 import { useI18n } from './lib/i18n'
 import { useRouter } from './lib/router'
 import Archive from './pages/Archive'
@@ -48,7 +49,7 @@ export default function App() {
     title = `${t('navContact')} — ${brand.name}`
   } else if (path === '/cart') {
     page = <Cart />
-    title = `${t('cartTitle')} — ${brand.name}`
+    title = `${tx(cartCopy.title)} — ${brand.name}`
   } else {
     page = <NotFound />
     title = `404 — ${brand.name}`

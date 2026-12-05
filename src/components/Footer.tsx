@@ -1,4 +1,5 @@
 import { brand, nav, type Lang } from '../lib/brand'
+import { cartCopy } from '../lib/cart-copy'
 import { useI18n } from '../lib/i18n'
 import { Link } from '../lib/router'
 import Emblem from './Emblem'
@@ -6,7 +7,7 @@ import Emblem from './Emblem'
 const LANGS: Lang[] = ['en', 'id']
 
 export default function Footer() {
-  const { t, lang, setLang } = useI18n()
+  const { t, tx, lang, setLang } = useI18n()
 
   return (
     <footer className="footer">
@@ -31,7 +32,7 @@ export default function Footer() {
                   </li>
                 ))}
                 <li>
-                  <Link to="/cart">{t('cartTitle')}</Link>
+                  <Link to="/cart">{tx(cartCopy.navCart)}</Link>
                 </li>
               </ul>
             </div>

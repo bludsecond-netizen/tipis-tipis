@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { brand, nav, type Lang } from '../lib/brand'
+import { useCart } from '../lib/cart'
+import { cartCopy } from '../lib/cart-copy'
 import { useI18n } from '../lib/i18n'
 import { Link, useRouter } from '../lib/router'
 import Emblem from './Emblem'
@@ -7,7 +9,8 @@ import Emblem from './Emblem'
 const LANGS: Lang[] = ['en', 'id']
 
 export default function Header() {
-  const { t, lang, setLang } = useI18n()
+  const { t, tx, lang, setLang } = useI18n()
+  const { count } = useCart()
   const { path } = useRouter()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
@@ -72,6 +75,23 @@ export default function Header() {
           </nav>
 
           <div className="masthead__end">
+            <Link
+              to="/cart"
+              className="masthead__cart"
+              aria-current={path === '/cart' ? 'page' : undefined}
+              aria-label={`${tx(cartCopy.navCart)}${count ? ` — ${count} ${tx(cartCopy.cartCount)}` : ''}`}
+            >
+              <svg className="masthead__cart-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6.5 8h11l-1 12h-9z" />
+                <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
+              </svg>
+              <span className="masthead__cart-label">{tx(cartCopy.navCart)}</span>
+              {count ? (
+                <span className="masthead__cart-count" aria-hidden="true">
+                  {count}
+                </span>
+              ) : null}
+            </Link>
             <div className="lang" role="group" aria-label={t('language')}>
               {LANGS.map((code) => (
                 <button
