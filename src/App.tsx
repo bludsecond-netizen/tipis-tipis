@@ -4,59 +4,58 @@ import Dust from './components/Dust'
 import EntryVeil from './components/EntryVeil'
 import Footer from './components/Footer'
 import Header from './components/Header'
-import { brand, stories } from './lib/brand'
 import { useI18n } from './lib/i18n'
-import { useRouter } from './lib/router'
+import { scrollToHash, useRouter } from './lib/router'
+import { useSeo } from './lib/useSeo'
 import Archive from './pages/Archive'
 import Cart from './pages/Cart'
 import Collection from './pages/Collection'
 import Contact from './pages/Contact'
+import Faq from './pages/Faq'
 import Home from './pages/Home'
 import House from './pages/House'
 import NotFound from './pages/NotFound'
+import Shipping from './pages/Shipping'
 import Story from './pages/Story'
+import Terms from './pages/Terms'
 
 export default function App() {
   const { path } = useRouter()
-  const { t, tx } = useI18n()
+  const { lang } = useI18n()
 
   useEffect(() => {
+    // Land on "#section" links (e.g. /shipping#returns) once the page has rendered.
+    if (window.location.hash && scrollToHash(window.location.hash)) return
     window.scrollTo(0, 0)
   }, [path])
 
   let page: ReactNode
-  let title = `${brand.name} — ${tx(brand.tagline)}`
 
   if (path === '/') {
     page = <Home />
   } else if (path === '/collection') {
     page = <Collection />
-    title = `${tx(brand.collection)} — ${brand.name}`
   } else if (path === '/archive') {
     page = <Archive />
-    title = `${t('navArchive')} — ${brand.name}`
   } else if (path.startsWith('/archive/')) {
-    const slug = path.slice('/archive/'.length).replace(/\/$/, '')
-    const story = stories.find((item) => item.slug === slug)
-    page = <Story slug={slug} />
-    if (story) title = `${tx(story.title)} — ${brand.name}`
+    page = <Story slug={path.slice('/archive/'.length)} />
   } else if (path === '/house') {
     page = <House />
-    title = `${t('navHouse')} — ${brand.name}`
   } else if (path === '/contact') {
     page = <Contact />
-    title = `${t('navContact')} — ${brand.name}`
+  } else if (path === '/faq') {
+    page = <Faq />
+  } else if (path === '/shipping') {
+    page = <Shipping />
+  } else if (path === '/terms') {
+    page = <Terms />
   } else if (path === '/cart') {
     page = <Cart />
-    title = `${t('cartTitle')} — ${brand.name}`
   } else {
     page = <NotFound />
-    title = `404 — ${brand.name}`
   }
 
-  useEffect(() => {
-    document.title = title
-  }, [title])
+  useSeo(path, lang)
 
   return (
     <>
