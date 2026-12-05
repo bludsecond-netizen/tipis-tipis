@@ -146,6 +146,7 @@ export const thesisLines: Localized[] = [
 ]
 
 export const nav = [
+  { to: '/fragrances', key: 'navFragrances' },
   { to: '/collection', key: 'navCollection' },
   { to: '/archive', key: 'navArchive' },
   { to: '/house', key: 'navHouse' },
@@ -154,6 +155,7 @@ export const nav = [
 
 export const ui = {
   skip: { en: 'Skip to content', id: 'Lompat ke isi' },
+  navFragrances: { en: 'Fragrances', id: 'Parfum' },
   navCollection: { en: 'The Collection', id: 'Koleksi' },
   navArchive: { en: 'The Archive', id: 'Arsip' },
   navHouse: { en: 'The House', id: 'Rumah' },

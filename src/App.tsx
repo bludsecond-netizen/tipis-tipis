@@ -5,15 +5,18 @@ import EntryVeil from './components/EntryVeil'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import { brand, stories } from './lib/brand'
+import { catalogUi, findProduct } from './lib/catalog'
 import { useI18n } from './lib/i18n'
 import { useRouter } from './lib/router'
 import Archive from './pages/Archive'
 import Cart from './pages/Cart'
 import Collection from './pages/Collection'
 import Contact from './pages/Contact'
+import Fragrances from './pages/Fragrances'
 import Home from './pages/Home'
 import House from './pages/House'
 import NotFound from './pages/NotFound'
+import Product from './pages/Product'
 import Story from './pages/Story'
 
 export default function App() {
@@ -32,6 +35,14 @@ export default function App() {
   } else if (path === '/collection') {
     page = <Collection />
     title = `${tx(brand.collection)} — ${brand.name}`
+  } else if (path === '/fragrances' || path === '/fragrances/') {
+    page = <Fragrances />
+    title = `${tx(catalogUi.title)} — ${brand.name}`
+  } else if (path.startsWith('/fragrances/')) {
+    const slug = path.slice('/fragrances/'.length).replace(/\/$/, '')
+    const product = findProduct(slug)
+    page = <Product slug={slug} />
+    title = product ? `${tx(product.name)} — ${brand.name}` : `404 — ${brand.name}`
   } else if (path === '/archive') {
     page = <Archive />
     title = `${t('navArchive')} — ${brand.name}`
