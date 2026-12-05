@@ -6,6 +6,7 @@ import { RouterProvider } from './lib/router'
 import './styles/base.css'
 import './styles/layout.css'
 import './styles/pages.css'
+import './styles/support.css'
 
 history.scrollRestoration = 'manual'
 

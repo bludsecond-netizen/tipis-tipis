@@ -1,12 +1,20 @@
 import { brand, nav, type Lang } from '../lib/brand'
 import { useI18n } from '../lib/i18n'
+import { supportUi } from '../lib/support'
 import { Link } from '../lib/router'
 import Emblem from './Emblem'
 
 const LANGS: Lang[] = ['en', 'id']
 
+const HELP_LINKS = [
+  { to: '/faq', key: 'navFaq' },
+  { to: '/shipping', key: 'navShipping' },
+  { to: '/terms', key: 'navTerms' },
+  { to: '/contact', key: 'navContact' },
+] as const
+
 export default function Footer() {
-  const { t, lang, setLang } = useI18n()
+  const { t, tx, lang, setLang } = useI18n()
 
   return (
     <footer className="footer">
@@ -33,6 +41,17 @@ export default function Footer() {
                 <li>
                   <Link to="/cart">{t('cartTitle')}</Link>
                 </li>
+              </ul>
+            </div>
+
+            <div className="footer__col">
+              <p className="eyebrow">{tx(supportUi.navHelp)}</p>
+              <ul className="footer__list">
+                {HELP_LINKS.map((item) => (
+                  <li key={item.to}>
+                    <Link to={item.to}>{tx(supportUi[item.key])}</Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
